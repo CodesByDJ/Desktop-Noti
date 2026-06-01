@@ -1,14 +1,27 @@
 import asyncio
+from statistics import NormalDist
+
 from desktop_notifier import DesktopNotifier, Urgency, Button , DEFAULT_SOUND
+
 
 notifier = DesktopNotifier(app_name="Assistants")
 
-tousermessage = str("Fix your life buddy")
-tousertitle = str("Virtual Assistant")
-notiDuration = int("1000")
+tousermessage = "Fix your life buddy"
+tousertitle = "Virtual Assistant"
+notiDuration = 1000
+isRunning = True
+normalTimeout = 14400
+sleepDuration = normalTimeout
+napDuration = 30
 
 async def main():
-    await toUserPromt()
+    global sleepDuration
+
+    while isRunning:
+        await toUserPromt()
+        await asyncio.sleep(sleepDuration)
+        sleepDuration = normalTimeout
+        
 
 
 
@@ -20,16 +33,26 @@ async def toUserPromt():
                 buttons=[
                     Button(
                         title = "Mark as Read",
-                        on_pressed = lambda: print("Marked as Read"),
+                       on_pressed = lambda: print("Marked as Read")
                     ),
                     Button(
                         title = "Give me More time",
-                        on_pressed = lambda: print("More time given"),
+                        on_pressed = timeChanger
                     )
                 ],
                 sound=DEFAULT_SOUND,
                 timeout= notiDuration,
                 )
 
+def timeChanger():
+    global sleepDuration
+    sleepDuration = napDuration
+
+#def setIsRunning():
+ #   global isRunning
+  #  isRunning = False
+
+
 asyncio.run(main())
+
 
