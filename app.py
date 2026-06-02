@@ -21,7 +21,10 @@ async def main():
         await toUserPromt()
         await asyncio.sleep(sleepDuration)
         sleepDuration = normalTimeout
-        
+   #current problme is sleepduration getc changed on
+   # more time button press but changes so fast back that it
+   # doesnt actually change the time. fix sleepfuration so 
+   # onpressed changes time and sticks. look up events      
 
 
 
